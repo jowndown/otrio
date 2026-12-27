@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Otrio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --panel: #ffffff;
+        --panel-2: #f2f5f7;
+        --ink: #14181a;
+        --ink-2: #5f6b72;
+        --line: #dde4e8;
+        --accent: #0093d6;
+        --cyan: #00a9e0;
+        --cyan-bright: #29b6f6;
+        --slot: #d9e2e7;
+        --shadow: 0 18px 40px rgba(30, 60, 80, 0.16);
+        --p0: #d90429;
+        --p1: #0077c8;
+        --p2: #4d9f0c;
+        --p3: #ee6c00;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans",
+          "Noto Sans JP", system-ui, sans-serif;
+        color: var(--ink);
+        background-color: var(--bg);
+        /* faint concentric-ring pattern, like the package artwork */
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='%2314181a' stroke-opacity='0.07' stroke-width='2'%3E%3Ccircle cx='85' cy='85' r='13'/%3E%3Ccircle cx='85' cy='85' r='27'/%3E%3Ccircle cx='85' cy='85' r='43'/%3E%3Ccircle cx='0' cy='0' r='13'/%3E%3Ccircle cx='0' cy='0' r='27'/%3E%3Ccircle cx='0' cy='0' r='43'/%3E%3Ccircle cx='170' cy='0' r='13'/%3E%3Ccircle cx='170' cy='0' r='27'/%3E%3Ccircle cx='170' cy='0' r='43'/%3E%3Ccircle cx='0' cy='170' r='13'/%3E%3Ccircle cx='0' cy='170' r='27'/%3E%3Ccircle cx='0' cy='170' r='43'/%3E%3Ccircle cx='170' cy='170' r='13'/%3E%3Ccircle cx='170' cy='170' r='27'/%3E%3Ccircle cx='170' cy='170' r='43'/%3E%3C/g%3E%3C/svg%3E");
+        min-height: 100dvh;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button { font: inherit; color: inherit; cursor: pointer; }
+      button:focus-visible, [tabindex]:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .wrap {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 18px 16px 40px;
+      }
+
+      /* ---------- package-style header ---------- */
+      .hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 26px;
+        margin: 2px 0 18px;
+      }
+      .logo-wrap { position: relative; padding-top: 16px; }
+      .logo {
+        margin: 0;
+        font-size: clamp(62px, 13vw, 108px);
+        font-weight: 900;
+        line-height: 0.92;
+        letter-spacing: -0.045em;
+        color: #101315;
+      }
+      .logo .big-o { font-size: 1.28em; letter-spacing: -0.06em; }
+      .logo-kana {
+        position: absolute;
+        top: 2px;
+        left: 41%;
+        font-size: clamp(14px, 2.6vw, 20px);
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        color: #101315;
+        white-space: nowrap;
+      }
+      .the-game {
+        align-self: flex-end;
+        padding-bottom: 14px;
+        font-size: clamp(13px, 2.4vw, 18px);
+        font-weight: 700;
+        letter-spacing: 0.48em;
+        color: #101315;
+        white-space: nowrap;
+      }
+      .hero-side {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-left: auto;
+      }
+      .badge {
+        flex: none;
+        width: clamp(112px, 24vw, 142px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        background: radial-gradient(circle at 34% 28%, #4fc3f7 0%, #039be5 58%, #0277bd 100%);
+        box-shadow: 0 10px 24px rgba(2, 119, 189, 0.35), inset 0 2px 6px rgba(255,255,255,0.55);
+        transform: rotate(-6deg);
+        padding: 12px;
+        line-height: 1.25;
+      }
+      .badge .b1 { font-size: clamp(20px, 4.6vw, 27px); font-weight: 900; }
+      .badge .b2 { font-size: clamp(12px, 2.8vw, 15px); font-weight: 700; white-space: nowrap; }
+      .badge .b3 { font-size: clamp(19px, 4.4vw, 25px); font-weight: 900; letter-spacing: -0.02em; }
+      .hero-tag {
+        margin: 0;
+        font-weight: 700;
+        line-height: 1.75;
+        color: var(--ink);
+        font-size: clamp(0.92rem, 2.6vw, 1.05rem);
+      }
+      @media (max-width: 640px) {
+        .hero-side { margin-left: 0; }
+        .the-game { padding-bottom: 6px; }
+      }
+
+      /* ---------- top controls ---------- */
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 14px;
+        margin-bottom: 12px;
+      }
+      .topbar .label { font-weight: 700; color: var(--ink-2); font-size: 0.92rem; }
+      .segmented {
+        display: inline-flex;
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 3px;
+        gap: 2px;
+      }
+      .segmented button {
+        border: 0;
+        background: transparent;
+        border-radius: 999px;
+        padding: 7px 16px;
+        min-height: 38px;
+        font-weight: 700;
+        color: var(--ink-2);
+        transition: background 0.15s, color 0.15s;
+      }
+      .segmented button[aria-pressed="true"] {
+        background: var(--panel);
+        color: var(--ink);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      }
+      .topbar .spacer { flex: 1; }
+      .icon-btn {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 999px;
+        min-height: 40px;
+        padding: 7px 14px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .icon-btn:hover { background: var(--panel-2); }
+
+      /* ---------- layout ---------- */
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+      @media (min-width: 880px) {
+        .layout { grid-template-columns: minmax(0, 560px) minmax(300px, 1fr); }
+        .side { position: sticky; top: 14px; }
+      }
+
+      /* ---------- status banner ---------- */
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 12px 16px;
+        margin-bottom: 14px;
+        min-height: 64px;
+      }
+      .status .dot {
+        width: 30px; height: 30px; flex: none;
+        border-radius: 50%;
+        border: 7px solid var(--turn, #999);
+        background: transparent;
+        transition: border-color 0.2s;
+      }
+      .status .texts { min-width: 0; }
+      .status .main { font-size: 1.18rem; font-weight: 900; line-height: 1.3; }
+      .status .sub { color: var(--ink-2); font-size: 0.9rem; line-height: 1.4; }
+      .status.win { border-color: var(--turn); box-shadow: 0 0 0 2px var(--turn) inset; }
+
+      /* ---------- board ---------- */
+      .board-frame {
+        background: linear-gradient(160deg, #ffffff 0%, #f4f7f9 100%);
+        border: 1px solid #e1e8ec;
+        border-radius: 28px;
+        padding: clamp(14px, 3.5vw, 24px);
+        /* white plate with the vivid cyan edge along its side */
+        box-shadow:
+          var(--shadow),
+          inset 0 2px 3px rgba(255,255,255,0.9),
+          inset 0 -11px 0 var(--cyan),
+          inset -5px 0 0 rgba(0, 169, 224, 0.35);
+        position: relative;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(8px, 2.4vw, 16px);
+      }
+      .cell {
+        position: relative;
+        aspect-ratio: 1;
+        border: 1px solid #e4eaed;
+        border-radius: 50%;
+        padding: 0;
+        background:
+          radial-gradient(circle at 50% 40%, #ffffff 0%, #f1f4f6 78%);
+        box-shadow:
+          inset 0 4px 10px rgba(70, 95, 110, 0.14),
+          inset 0 -2px 4px rgba(255,255,255,0.9);
+        -webkit-tap-highlight-color: transparent;
+        transition: box-shadow 0.15s;
+      }
+      .cell svg { display: block; width: 100%; height: 100%; }
+      .cell.legal { cursor: pointer; }
+      .cell.legal:hover, .cell.legal:focus-visible {
+        box-shadow:
+          inset 0 4px 10px rgba(70, 95, 110, 0.14),
+          0 0 0 3px #ffffff,
+          0 0 0 6px var(--turn, #999);
+      }
+      .cell.blocked { cursor: not-allowed; }
+      .cell.shake { animation: shake 0.32s ease; }
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-4px); }
+        55% { transform: translateX(4px); }
+        80% { transform: translateX(-2px); }
+      }
+      .piece-pop { transform-origin: 50px 50px; animation: pop 0.34s cubic-bezier(0.2, 1.6, 0.4, 1); }
+      @keyframes pop {
+        0% { transform: scale(1.55); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      .piece-win { filter: drop-shadow(0 0 5px rgba(255, 215, 90, 0.95)) drop-shadow(0 0 12px rgba(255, 190, 40, 0.8)); }
+      .ghost { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+      .cell.legal:hover .ghost, .cell.legal:focus-visible .ghost { opacity: 0.95; }
+      @media (hover: none) {
+        .cell.legal .ghost { opacity: 0.75; }
+      }
+
+      /* ---------- side panel ---------- */
+      .side { display: flex; flex-direction: column; gap: 14px; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 16px;
+        box-shadow: 0 8px 24px rgba(30, 60, 80, 0.07);
+      }
+      .card h2 { margin: 0 0 10px; font-size: 1rem; font-weight: 900; }
+      .card .hint { color: var(--ink-2); font-size: 0.88rem; margin: 8px 0 0; line-height: 1.5; }
+
+      /* tray: size picker */
+      .tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .size-btn {
+        border: 2px solid var(--line);
+        background: var(--panel-2);
+        border-radius: 16px;
+        padding: 10px 4px 8px;
+        min-height: 96px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      }
+      .size-btn svg { width: 46px; height: 46px; }
+      .size-btn .sname { font-weight: 900; font-size: 1.02rem; }
+      .size-btn .scount { color: var(--ink-2); font-size: 0.82rem; font-weight: 700; }
+      .size-btn .pips { display: flex; gap: 4px; margin-top: 2px; }
+      .size-btn .pip {
+        width: 9px; height: 9px; border-radius: 50%;
+        background: var(--turn, #999);
+      }
+      .size-btn .pip.off { background: var(--line); }
+      .size-btn[aria-pressed="true"] {
+        border-color: var(--turn, #999);
+        background: var(--panel);
+        box-shadow: 0 0 0 2px var(--turn, #999) inset, 0 6px 14px rgba(0,0,0,0.12);
+        transform: translateY(-2px);
+      }
+      .size-btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
+
+      /* players */
+      .players { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .players.n3 { grid-template-columns: repeat(3, 1fr); }
+      @media (max-width: 520px) {
+        .players.n3, .players.n4 { grid-template-columns: repeat(2, 1fr); }
+      }
+      .player {
+        border: 2px solid var(--line);
+        border-radius: 16px;
+        padding: 10px 12px;
+        background: var(--panel-2);
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .player.active { border-color: var(--pc); background: var(--panel); box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+      .player .phead { display: flex; align-items: center; gap: 8px; }
+      .player .pring {
+        width: 20px; height: 20px; flex: none; border-radius: 50%;
+        border: 5px solid var(--pc);
+      }
+      .player .pname { font-weight: 900; }
+      .player .pwins { margin-left: auto; color: var(--ink-2); font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+      .player .pinv { display: flex; gap: 10px; margin-top: 8px; color: var(--ink-2); font-size: 0.85rem; font-weight: 700; }
+      .player .pinv span { display: inline-flex; align-items: center; gap: 4px; }
+      .player .pinv svg { width: 18px; height: 18px; }
+      .player .pinv .zero { opacity: 0.4; }
+
+      /* action buttons */
+      .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+      .btn {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 999px;
+        padding: 10px 20px;
+        min-height: 46px;
+        font-weight: 900;
+        font-size: 0.98rem;
+      }
+      .btn:hover:not(:disabled) { background: var(--panel-2); }
+      .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .btn.primary:hover:not(:disabled) { filter: brightness(1.08); background: var(--accent); }
+
+      /* rules */
+      .rules { margin-top: 18px; }
+      .rules .lead { color: var(--ink-2); line-height: 1.7; margin: 0 0 14px; }
+      .win-ways { display: grid; grid-template-columns: 1fr; gap: 12px; }
+      @media (min-width: 720px) { .win-ways { grid-template-columns: repeat(3, 1fr); } }
+      .way {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 14px;
+        text-align: center;
+      }
+      .way .diagram {
+        display: flex; justify-content: center; gap: 6px; margin-bottom: 10px;
+      }
+      .way .diagram .dcell {
+        width: 64px; height: 64px; border-radius: 50%;
+        background: radial-gradient(circle at 50% 40%, #ffffff, #eef2f4 78%);
+        border: 1px solid #e0e7eb;
+        box-shadow: inset 0 3px 8px rgba(70, 95, 110, 0.16);
+      }
+      .way .diagram svg { width: 100%; height: 100%; display: block; }
+      .way h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 900; }
+      .way p { margin: 0; color: var(--ink-2); font-size: 0.9rem; line-height: 1.6; }
+      .rules ul { margin: 14px 0 0; padding-left: 1.3em; color: var(--ink-2); line-height: 1.8; }
+      .rules ul b { color: var(--ink); }
+
+      .confetti-ring {
+        position: fixed;
+        top: -40px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 50;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .piece-pop, .cell.shake { animation: none; }
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <div class="logo-wrap">
+          <span class="logo-kana">オートリオ</span>
+          <h1 class="logo"><span class="big-o">O</span>trio</h1>
+        </div>
+        <span class="the-game">THE GAME</span>
+        <div class="hero-side">
+          <div class="badge" aria-label="3つの輪っかが揃うと Otrio!">
+            <span class="b1">3つの</span>
+            <span class="b2">輪っかが揃うと</span>
+            <span class="b3">Otrio!</span>
+          </div>
+          <p class="hero-tag">
+            勝ち方は3通り<br />
+            シンプルかつ奥が深い<br />
+            予測困難な3目並べ
+          </p>
+        </div>
+      </header>
+
+      <div class="topbar">
+        <span class="label" id="countLabel">人数</span>
+        <div class="segmented" role="group" aria-labelledby="countLabel" id="countGroup">
+          <button type="button" data-count="2" aria-pressed="true">2人</button>
+          <button type="button" data-count="3" aria-pressed="false">3人</button>
+          <button type="button" data-count="4" aria-pressed="false">4人</button>
+        </div>
+        <span class="label" id="roundLabel">第1局</span>
+        <span class="spacer"></span>
+        <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true">音：オン</button>
+      </div>
+
+      <div class="layout">
+        <section aria-label="盤面">
+          <div class="status" id="status">
+            <div class="dot" aria-hidden="true"></div>
+            <div class="texts">
+              <div class="main" id="statusMain" aria-live="polite"></div>
+              <div class="sub" id="statusSub"></div>
+            </div>
+          </div>
+          <div class="board-frame">
+            <div class="board" id="board" role="group" aria-label="3×3の盤面"></div>
+          </div>
+        </section>
+
+        <div class="side">
+          <section class="card" aria-label="コマを選ぶ">
+            <h2 id="trayTitle">置くコマを選ぶ</h2>
+            <div class="tray" id="tray"></div>
+            <p class="hint">大きさを選んで、置きたいマスをタップ。破線の輪が表示された場所に置けます。</p>
+          </section>
+
+          <section class="card" aria-label="プレイヤー">
+            <h2>プレイヤー</h2>
+            <div class="players" id="players"></div>
+          </section>
+
+          <div class="actions">
+            <button type="button" class="btn primary" id="rematchBtn" hidden>もう一局</button>
+            <button type="button" class="btn" id="undoBtn">1手戻す</button>
+            <button type="button" class="btn" id="restartBtn">最初から</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="card rules" aria-label="遊び方">
+        <h2>遊び方</h2>
+        <p class="lead">
+          3つの輪っかが揃うと「オートリオ！」。予測困難な3目並べです。
+          各プレイヤーは自分の色のコマを大・中・小それぞれ3個ずつ持ち、順番に1個ずつ盤面のマスに置きます。
+          同じマスには大・中・小が同心円状に重なります。勝ち方は次の3通りです。
+        </p>
+        <div class="win-ways">
+          <div class="way">
+            <div class="diagram" data-diagram="stairs"></div>
+            <h3>1. 大・中・小を順番に</h3>
+            <p>同じ色の大・中・小のコマを、順番に1列（縦・横・斜め）に並べる。</p>
+          </div>
+          <div class="way">
+            <div class="diagram" data-diagram="concentric"></div>
+            <h3>2. 同心円</h3>
+            <p>同じ色の3つのコマ（大・中・小）を、同じマスに同心円に並べる。</p>
+          </div>
+          <div class="way">
+            <div class="diagram" data-diagram="same"></div>
+            <h3>3. 同じサイズを3つ</h3>
+            <p>同じ色、同じサイズのコマを3つ1列（縦・横・斜め）に並べる。</p>
+          </div>
+        </div>
+        <ul>
+          <li>置いたコマは<b>動かせません</b>。同じ大きさの場所が空いているマスにだけ置けます。</li>
+          <li>手持ちに置けるコマがないときは、その手番は<b>パス</b>になります。</li>
+          <li>誰も置けなくなったら<b>引き分け</b>です。</li>
+          <li>キーボード：<b>1</b>=小、<b>2</b>=中、<b>3</b>=大、<b>Ctrl+Z</b>=1手戻す。</li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      "use strict";
+
+      var PLAYERS = [
+        { name: "赤", color: "#d90429", dark: "#8f021c" },
+        { name: "青", color: "#0077c8", dark: "#004e82" },
+        { name: "黄緑", color: "#4d9f0c", dark: "#2f6106" },
+        { name: "オレンジ", color: "#ee6c00", dark: "#a63e00" }
+      ];
+      // size: 0=小 1=中 2=大 — thick, near-opaque rings so each color and
+      // size reads at a glance against the white board
+      var SIZES = [
+        { name: "小", r: 11, stroke: 9 },
+        { name: "中", r: 24.5, stroke: 13 },
+        { name: "大", r: 39.5, stroke: 14 }
+      ];
+      var LINES = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+      ];
+      var WIN_LABEL = {
+        stairs: "大・中・小を順番に1列に並べました",
+        concentric: "同じマスに同心円を完成させました",
+        same: "同じサイズのコマを3つ1列に並べました"
+      };
+
+      var state = null;
+      var scores = [0, 0, 0, 0];
+      var playerCount = 2;
+      var round = 1;
+      var soundOn = true;
+      var audioCtx = null;
+
+      function newGame(starter) {
+        var board = [];
+        for (var i = 0; i < 9; i++) board.push([null, null, null]);
+        var inv = [];
+        for (var p = 0; p < playerCount; p++) inv.push([3, 3, 3]);
+        state = {
+          board: board,
+          inv: inv,
+          current: starter,
+          selected: 2,
+          history: [],
+          winner: null,      // {player, type, marks: {"cell-size": true}}
+          draw: false,
+          lastMove: null,    // {cell, size, player}
+          notice: ""
+        };
+        ensureSelectable();
+      }
+
+      function legalCells(player, size) {
+        if (state.inv[player][size] <= 0) return [];
+        var cells = [];
+        for (var c = 0; c < 9; c++) if (state.board[c][size] === null) cells.push(c);
+        return cells;
+      }
+      function hasLegalMove(player) {
+        for (var s = 0; s < 3; s++) if (legalCells(player, s).length) return true;
+        return false;
+      }
+      function ensureSelectable() {
+        if (legalCells(state.current, state.selected).length) return;
+        var order = [2, 1, 0];
+        for (var i = 0; i < 3; i++) {
+          if (legalCells(state.current, order[i]).length) { state.selected = order[i]; return; }
+        }
+      }
+
+      function checkWin(player) {
+        var b = state.board;
+        var found = [];
+        var c, s, l, line;
+        // concentric
+        for (c = 0; c < 9; c++) {
+          if (b[c][0] === player && b[c][1] === player && b[c][2] === player) {
+            found.push({ type: "concentric", marks: [[c, 0], [c, 1], [c, 2]] });
+          }
+        }
+        for (l = 0; l < LINES.length; l++) {
+          line = LINES[l];
+          for (s = 0; s < 3; s++) {
+            if (b[line[0]][s] === player && b[line[1]][s] === player && b[line[2]][s] === player) {
+              found.push({ type: "same", marks: [[line[0], s], [line[1], s], [line[2], s]] });
+            }
+          }
+          if (b[line[0]][0] === player && b[line[1]][1] === player && b[line[2]][2] === player) {
+            found.push({ type: "stairs", marks: [[line[0], 0], [line[1], 1], [line[2], 2]] });
+          }
+          if (b[line[0]][2] === player && b[line[1]][1] === player && b[line[2]][0] === player) {
+            found.push({ type: "stairs", marks: [[line[0], 2], [line[1], 1], [line[2], 0]] });
+          }
+        }
+        if (!found.length) return null;
+        var marks = {};
+        found.forEach(function (f) {
+          f.marks.forEach(function (m) { marks[m[0] + "-" + m[1]] = true; });
+        });
+        return { player: player, type: found[0].type, types: found.map(function (f) { return f.type; }), marks: marks };
+      }
+
+      function place(cell) {
+        if (state.winner || state.draw) return;
+        var player = state.current;
+        var size = state.selected;
+        if (state.inv[player][size] <= 0 || state.board[cell][size] !== null) {
+          reject(cell);
+          return;
+        }
+        state.board[cell][size] = player;
+        state.inv[player][size]--;
+        state.history.push({ cell: cell, size: size, player: player });
+        state.lastMove = { cell: cell, size: size, player: player };
+        state.notice = "";
+        playPop(size);
+
+        var win = checkWin(player);
+        if (win) {
+          state.winner = win;
+          scores[player]++;
+          playWin();
+          render();
+          celebrate(player);
+          return;
+        }
+        // advance, skipping players with no legal move
+        var skipped = [];
+        var next = player;
+        for (var step = 0; step < playerCount; step++) {
+          next = (next + 1) % playerCount;
+          if (hasLegalMove(next)) break;
+          skipped.push(next);
+          if (step === playerCount - 1) next = -1;
+        }
+        if (next === -1 || !hasLegalMove(next)) {
+          state.draw = true;
+        } else {
+          state.current = next;
+          if (skipped.length) {
+            state.notice = skipped.map(function (p) { return PLAYERS[p].name; }).join("・") +
+              "は置けるコマがないためパスしました";
+          }
+          state.selected = 2;
+          ensureSelectable();
+        }
+        render();
+      }
+
+      function reject(cell) {
+        playError();
+        var el = document.querySelectorAll(".cell")[cell];
+        if (el) {
+          el.classList.remove("shake");
+          void el.offsetWidth;
+          el.classList.add("shake");
+        }
+        var sub = document.getElementById("statusSub");
+        if (sub) sub.textContent = "そのマスの「" + SIZES[state.selected].name + "」の場所は埋まっています。別のマスか大きさを選んでください。";
+      }
+
+      function undo() {
+        var last = state.history.pop();
+        if (!last) return;
+        if (state.winner) scores[state.winner.player] = Math.max(0, scores[state.winner.player] - 1);
+        state.board[last.cell][last.size] = null;
+        state.inv[last.player][last.size]++;
+        state.current = last.player;
+        state.selected = last.size;
+        state.winner = null;
+        state.draw = false;
+        state.notice = "";
+        var prev = state.history[state.history.length - 1];
+        state.lastMove = prev ? { cell: prev.cell, size: prev.size, player: prev.player } : null;
+        render();
+      }
+
+      /* ---------------- sound ---------------- */
+      function tone(freq, at, dur, type, gain) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          var t = audioCtx.currentTime + at;
+          var osc = audioCtx.createOscillator();
+          var g = audioCtx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(gain || 0.16, t);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          osc.connect(g).connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.02);
+        } catch (e) { /* no audio */ }
+      }
+      function playPop(size) { tone([660, 520, 400][size], 0, 0.16, "triangle", 0.2); }
+      function playError() { tone(160, 0, 0.14, "square", 0.05); }
+      function playWin() {
+        [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.11, 0.32, "triangle", 0.18); });
+      }
+
+      function celebrate(player) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var colors = [PLAYERS[player].color, "#0077c8", "#ee6c00", "#4d9f0c"];
+        for (var i = 0; i < 36; i++) {
+          var ring = document.createElement("div");
+          var d = 12 + Math.random() * 26;
+          ring.className = "confetti-ring";
+          ring.style.width = d + "px";
+          ring.style.height = d + "px";
+          ring.style.left = Math.random() * 100 + "vw";
+          ring.style.border = (3 + Math.random() * 4) + "px solid " + colors[i % colors.length];
+          document.body.appendChild(ring);
+          var fall = ring.animate([
+            { transform: "translateY(0) rotate(0deg)", opacity: 1 },
+            { transform: "translateY(" + (window.innerHeight + 80) + "px) rotate(" + (Math.random() * 540 - 270) + "deg)", opacity: 0.85 }
+          ], { duration: 1700 + Math.random() * 1300, delay: Math.random() * 450, easing: "cubic-bezier(.2,.6,.4,1)" });
+          fall.onfinish = (function (el) { return function () { el.remove(); }; })(ring);
+        }
+      }
+
+      /* ---------------- rendering ---------------- */
+      var SVGNS = "http://www.w3.org/2000/svg";
+      function svgEl(tag, attrs) {
+        var el = document.createElementNS(SVGNS, tag);
+        for (var k in attrs) el.setAttribute(k, attrs[k]);
+        return el;
+      }
+      // A bold, near-opaque ring: saturated body, dark inner/outer outlines,
+      // a firm contact shadow lifting it off the white board, and only a
+      // restrained highlight so the color never washes out.
+      function pieceCircle(size, color, extraClass) {
+        var s = SIZES[size];
+        var g = svgEl("g", { "class": extraClass || "" });
+        var circ = 2 * Math.PI * s.r;
+        var dark = color;
+        PLAYERS.forEach(function (p) { if (p.color === color) dark = p.dark; });
+        // contact shadow under the ring
+        g.appendChild(svgEl("circle", {
+          cx: 50, cy: 53, r: s.r, fill: "none",
+          stroke: "rgba(20, 40, 55, 0.38)", "stroke-width": s.stroke
+        }));
+        // solid body
+        g.appendChild(svgEl("circle", {
+          cx: 50, cy: 50, r: s.r, fill: "none",
+          stroke: color, "stroke-width": s.stroke,
+          style: "filter: drop-shadow(0 2px 2.5px rgba(0,0,0,0.35))"
+        }));
+        // shade along the bottom of the ring
+        g.appendChild(svgEl("circle", {
+          cx: 50, cy: 50, r: s.r, fill: "none",
+          stroke: "rgba(0,0,0,0.18)", "stroke-width": s.stroke * 0.34,
+          "stroke-linecap": "round",
+          "stroke-dasharray": (circ * 0.28) + " " + (circ * 0.72),
+          transform: "rotate(38 50 50)"
+        }));
+        // restrained highlight along the top of the ring
+        g.appendChild(svgEl("circle", {
+          cx: 50, cy: 50, r: s.r, fill: "none",
+          stroke: "rgba(255,255,255,0.38)", "stroke-width": Math.max(1.6, s.stroke * 0.16),
+          "stroke-linecap": "round",
+          "stroke-dasharray": (circ * 0.20) + " " + (circ * 0.80),
+          transform: "rotate(-160 50 50)"
+        }));
+        // dark inner / outer outlines, drawn last so the edges stay crisp
+        // and nested rings separate cleanly from each other
+        [s.r - s.stroke / 2, s.r + s.stroke / 2].forEach(function (rr) {
+          g.appendChild(svgEl("circle", {
+            cx: 50, cy: 50, r: rr, fill: "none",
+            stroke: dark, "stroke-opacity": 0.95, "stroke-width": 2.1
+          }));
+        });
+        return g;
+      }
+      // Placement preview: a thin dashed ring, clearly distinct from a
+      // placed solid piece.
+      function ghostCircle(size, color) {
+        var s = SIZES[size];
+        var g = svgEl("g", { "class": "ghost" });
+        g.appendChild(svgEl("circle", {
+          cx: 50, cy: 50, r: s.r, fill: "none",
+          stroke: color, "stroke-width": 3.6,
+          "stroke-linecap": "round", "stroke-dasharray": "7 6"
+        }));
+        return g;
+      }
+      // Light-gray concentric grooves the rings sit in, plus the center peg.
+      function addGrooves(svg) {
+        [2, 1, 0].forEach(function (s) {
+          svg.appendChild(svgEl("circle", {
+            cx: 50, cy: 50, r: SIZES[s].r, fill: "none",
+            stroke: "#f2f5f7", "stroke-width": SIZES[s].stroke + 1
+          }));
+          [SIZES[s].r - SIZES[s].stroke / 2 - 0.8, SIZES[s].r + SIZES[s].stroke / 2 + 0.8].forEach(function (rr) {
+            svg.appendChild(svgEl("circle", {
+              cx: 50, cy: 50, r: rr, fill: "none",
+              stroke: "var(--slot)", "stroke-width": 1.1
+            }));
+          });
+        });
+        // center peg the small ring drops over
+        svg.appendChild(svgEl("circle", {
+          cx: 50, cy: 51, r: 3.6, fill: "rgba(70, 95, 110, 0.22)"
+        }));
+        svg.appendChild(svgEl("circle", {
+          cx: 50, cy: 50, r: 3.6, fill: "#e3eaee",
+          stroke: "#c3d0d7", "stroke-width": 1.1
+        }));
+        svg.appendChild(svgEl("circle", {
+          cx: 48.8, cy: 48.8, r: 1.2, fill: "rgba(255,255,255,0.9)"
+        }));
+      }
+      function miniRing(size, color) {
+        // crop tighter for smaller rings so they stay legible as icons
+        var viewBox = ["26 26 48 48", "10 10 80 80", "-2 -2 104 104"][size];
+        var svg = svgEl("svg", { viewBox: viewBox, "aria-hidden": "true" });
+        svg.appendChild(pieceCircle(size, color));
+        return svg;
+      }
+
+      var boardEl = document.getElementById("board");
+      var cellBtns = [];
+      for (var ci = 0; ci < 9; ci++) {
+        (function (cell) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cell";
+          btn.addEventListener("click", function () { place(cell); });
+          boardEl.appendChild(btn);
+          cellBtns.push(btn);
+        })(ci);
+      }
+
+      function cellLabel(cell) {
+        var pos = ["左上", "上", "右上", "左", "中央", "右", "左下", "下", "右下"][cell];
+        var parts = [];
+        for (var s = 2; s >= 0; s--) {
+          var v = state.board[cell][s];
+          parts.push(SIZES[s].name + "：" + (v === null ? "空き" : PLAYERS[v].name));
+        }
+        return pos + "のマス（" + parts.join("、") + "）";
+      }
+
+      function renderBoard() {
+        var legal = {};
+        if (!state.winner && !state.draw) {
+          legalCells(state.current, state.selected).forEach(function (c) { legal[c] = true; });
+        }
+        for (var cell = 0; cell < 9; cell++) {
+          var btn = cellBtns[cell];
+          btn.className = "cell" + (legal[cell] ? " legal" : " blocked");
+          btn.setAttribute("aria-label", cellLabel(cell) +
+            (legal[cell] ? "。" + PLAYERS[state.current].name + "の" + SIZES[state.selected].name + "を置く" : ""));
+          btn.innerHTML = "";
+          var svg = svgEl("svg", { viewBox: "0 0 100 100", "aria-hidden": "true" });
+          addGrooves(svg);
+          // ghost preview for selected size
+          if (legal[cell]) {
+            var ghost = ghostCircle(state.selected, PLAYERS[state.current].color);
+            svg.appendChild(ghost);
+          }
+          // pieces, large first so smaller draw on top
+          [2, 1, 0].forEach(function (s) {
+            var v = state.board[cell][s];
+            if (v === null) return;
+            var cls = "";
+            if (state.lastMove && state.lastMove.cell === cell && state.lastMove.size === s && !state.winner) cls += "piece-pop ";
+            if (state.winner && state.winner.marks[cell + "-" + s]) cls += "piece-win";
+            svg.appendChild(pieceCircle(s, PLAYERS[v].color, cls.trim()));
+          });
+          // last-move marker
+          if (state.lastMove && state.lastMove.cell === cell && !state.winner) {
+            var lm = SIZES[state.lastMove.size];
+            svg.appendChild(svgEl("circle", {
+              cx: 50, cy: 50 - lm.r, r: 3.2, fill: "#fff",
+              stroke: "rgba(0,0,0,0.35)", "stroke-width": 1
+            }));
+          }
+          btn.appendChild(svg);
+        }
+      }
+
+      function renderTray() {
+        var tray = document.getElementById("tray");
+        tray.innerHTML = "";
+        var player = state.winner ? state.winner.player : state.current;
+        document.getElementById("trayTitle").textContent =
+          (state.winner || state.draw) ? "置くコマ" : PLAYERS[player].name + "のコマを選ぶ";
+        [2, 1, 0].forEach(function (size) {
+          var count = state.inv[player][size];
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "size-btn";
+          btn.disabled = !!state.winner || state.draw || count <= 0 || legalCells(player, size).length === 0;
+          btn.setAttribute("aria-pressed", state.selected === size ? "true" : "false");
+          btn.setAttribute("aria-label", SIZES[size].name + "のコマ、残り" + count + "個");
+          btn.appendChild(miniRing(size, PLAYERS[player].color));
+          var name = document.createElement("span");
+          name.className = "sname";
+          name.textContent = SIZES[size].name;
+          btn.appendChild(name);
+          var pips = document.createElement("span");
+          pips.className = "pips";
+          for (var i = 0; i < 3; i++) {
+            var pip = document.createElement("span");
+            pip.className = "pip" + (i < count ? "" : " off");
+            pips.appendChild(pip);
+          }
+          btn.appendChild(pips);
+          var cnt = document.createElement("span");
+          cnt.className = "scount";
+          cnt.textContent = "残り " + count;
+          btn.appendChild(cnt);
+          btn.addEventListener("click", function () {
+            state.selected = size;
+            tone(880, 0, 0.06, "sine", 0.06);
+            render();
+          });
+          tray.appendChild(btn);
+        });
+      }
+
+      function renderPlayers() {
+        var wrap = document.getElementById("players");
+        wrap.className = "players n" + playerCount;
+        wrap.innerHTML = "";
+        for (var p = 0; p < playerCount; p++) {
+          var div = document.createElement("div");
+          div.className = "player" + (!state.winner && !state.draw && state.current === p ? " active" : "");
+          div.style.setProperty("--pc", PLAYERS[p].color);
+          var head = document.createElement("div");
+          head.className = "phead";
+          var ring = document.createElement("span");
+          ring.className = "pring";
+          head.appendChild(ring);
+          var name = document.createElement("span");
+          name.className = "pname";
+          name.textContent = PLAYERS[p].name;
+          head.appendChild(name);
+          var wins = document.createElement("span");
+          wins.className = "pwins";
+          wins.textContent = scores[p] + "勝";
+          head.appendChild(wins);
+          div.appendChild(head);
+          var inv = document.createElement("div");
+          inv.className = "pinv";
+          [2, 1, 0].forEach(function (size) {
+            var span = document.createElement("span");
+            if (state.inv[p][size] === 0) span.className = "zero";
+            span.appendChild(miniRing(size, PLAYERS[p].color));
+            span.appendChild(document.createTextNode("×" + state.inv[p][size]));
+            inv.appendChild(span);
+          });
+          div.appendChild(inv);
+          wrap.appendChild(div);
+        }
+      }
+
+      function renderStatus() {
+        var status = document.getElementById("status");
+        var main = document.getElementById("statusMain");
+        var sub = document.getElementById("statusSub");
+        var turnPlayer = state.winner ? state.winner.player : state.current;
+        document.documentElement.style.setProperty("--turn", PLAYERS[turnPlayer].color);
+        status.classList.toggle("win", !!state.winner);
+        document.getElementById("roundLabel").textContent = "第" + round + "局";
+        if (state.winner) {
+          main.textContent = "オートリオ！ " + PLAYERS[state.winner.player].name + "の勝ち";
+          var labels = [];
+          state.winner.types.forEach(function (t) {
+            if (labels.indexOf(WIN_LABEL[t]) === -1) labels.push(WIN_LABEL[t]);
+          });
+          sub.textContent = labels.join("／") + "。「もう一局」で次の対戦へ。";
+        } else if (state.draw) {
+          main.textContent = "引き分け";
+          sub.textContent = "置けるコマがなくなりました。「もう一局」で再戦できます。";
+        } else {
+          main.textContent = PLAYERS[state.current].name + "の番です";
+          sub.textContent = state.notice ||
+            ("「" + SIZES[state.selected].name + "」を選んでいます。置きたいマスをタップしてください。");
+        }
+        document.getElementById("rematchBtn").hidden = !(state.winner || state.draw);
+        document.getElementById("undoBtn").disabled = state.history.length === 0;
+      }
+
+      function render() {
+        renderStatus();
+        renderBoard();
+        renderTray();
+        renderPlayers();
+      }
+
+      /* ---------------- controls ---------------- */
+      document.getElementById("countGroup").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-count]");
+        if (!btn) return;
+        playerCount = parseInt(btn.getAttribute("data-count"), 10);
+        scores = [0, 0, 0, 0];
+        round = 1;
+        var btns = this.querySelectorAll("button");
+        btns.forEach(function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        newGame(0);
+        render();
+      });
+      document.getElementById("restartBtn").addEventListener("click", function () {
+        newGame((round - 1) % playerCount);
+        render();
+      });
+      document.getElementById("rematchBtn").addEventListener("click", function () {
+        round++;
+        newGame((round - 1) % playerCount);
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.getElementById("undoBtn").addEventListener("click", undo);
+      document.getElementById("soundBtn").addEventListener("click", function () {
+        soundOn = !soundOn;
+        this.textContent = soundOn ? "音：オン" : "音：オフ";
+        this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+        if (soundOn) tone(880, 0, 0.08, "sine", 0.08);
+      });
+      document.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+          e.preventDefault();
+          undo();
+          return;
+        }
+        if (state.winner || state.draw) return;
+        var map = { "1": 0, "2": 1, "3": 2 };
+        if (e.key in map && legalCells(state.current, map[e.key]).length) {
+          state.selected = map[e.key];
+          render();
+        }
+      });
+
+      /* ---------------- rules diagrams ---------------- */
+      function diagramCell(pieces) {
+        var div = document.createElement("div");
+        div.className = "dcell";
+        var svg = svgEl("svg", { viewBox: "0 0 100 100", "aria-hidden": "true" });
+        addGrooves(svg);
+        pieces.forEach(function (size) {
+          svg.appendChild(pieceCircle(size, PLAYERS[0].color));
+        });
+        div.appendChild(svg);
+        return div;
+      }
+      document.querySelectorAll("[data-diagram]").forEach(function (el) {
+        var kind = el.getAttribute("data-diagram");
+        if (kind === "stairs") {
+          el.appendChild(diagramCell([2]));
+          el.appendChild(diagramCell([1]));
+          el.appendChild(diagramCell([0]));
+        } else if (kind === "same") {
+          el.appendChild(diagramCell([1]));
+          el.appendChild(diagramCell([1]));
+          el.appendChild(diagramCell([1]));
+        } else {
+          el.appendChild(diagramCell([2, 1, 0]));
+        }
+      });
+
+      newGame(0);
+      render();
+    </script>
+  </body>
+</html>
